@@ -20,7 +20,7 @@ TTPPとは人流や物流など時系列によって場所やそのステータ�
 
 センサーなどからの情報によりTTPエントリーは情報発生に伴って逐次時間順に蓄積されてエントリーのセットが作られる。これをTTP collectionと呼ぶ。
 
-# TTPP TTP Pair
+# TTPP (TTP Pair)
 
 > ![Fig.3](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-003.png)
 >
@@ -71,10 +71,40 @@ ID #01として認識される人物がplace A、place B、place Eでそれぞ�
 >
 > ![Table.10](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-010.png)
 
+# TTPPを用いた情報取得の例
+
 これらTTPPエントリーはDBなどに格納され、属性値をインデックスとした絞り込みなどの処理が行えると様々な情報を算出することが可能となる。例えばplace Bを通過した人数はPlace.from.nameとPlace.to.nameをORで絞ってTrack.IDのユニーク数を算出することで得られ、2であることが分かる。（Fig.11)
+
+> ![Fig.11](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-011.png)
+>
+> _Fig.11_ 特定の場所を通過した人数
 
 また、時刻 01:03:00の瞬間に何処に何人いたかを求めるにはTimeWindow.from.timeとTimeWindow.to.timeの間に01:03:00が含まれるエントリーを抽出し、Place.from.nameとPlace.to.nameの組み合わせで示した場所毎のTrack.iDのユニーク数を算出することで得られ、"place A -> place B"の区間に2人、"place A -> place C"の区間に1人いた事が分かる。(Fig.12)
 
+> ![Fig.12](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-012.png)
+>
+> _Fig.12_ 特定の時刻に人物が居た場所とその人数
+
 Valueに所要時間が保存されているため、ある区間の所要時間の平均や最大最小など統計的な処理を行うこともできる。"place A -> place B"区間の平均、最大、最小所要時間はそれぞれ180.5秒、188秒、173秒となる。(Fig.13)
 
-よりリアルなケースとしては一定周期(例として1秒)毎に検知を行うセンサーと15秒周期で検知されたIDを集約し記録するセンサーユニットの例があげられる。このユニットは各場所の範囲内に人物が入場し退出するまでの間継続的に検知し続け、15秒に丸められた時刻で記録を行う。ID #01の人物が以下の図(Fig.14)に示すような入場と退出を行った時、TTPPは次の表(Table.15)に示すような内容となる。ここでは属性Place.typeが追加されている。Place.typeはfromとtoの場所が同じと見なされる時stay、異なる場所と見なされる時moveとなる。こうすることである場所に滞在しているTTPPと場所間を移動しているTTPPとが区別できるようになる。さらに連続したstayは都度集約処理をしてTTPPを作るようにすると(Table.16)滞在時間の算出がより容易になる。
+> ![Fig.13](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-013.png)
+>
+> _Fig.13_ ある区間の所要時間の統計処理
+
+# TTPPの種別 (移動と滞在)
+
+> ![Fig.14](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-014.png)
+>
+> _Fig.14_ 特定の場所を通過した人数
+
+よりリアルなケースとしては一定周期(例として1秒)毎に検知を行うセンサーと15秒周期で検知されたIDを集約し記録するセンサーユニットの例があげられる。このユニットは各場所の範囲内に人物が入場し退出するまでの間継続的に検知し続け、15秒に丸められた時刻で記録を行う。ID #01の人物が以下の図(Fig.14)に示すような入場と退出を行った時、TTPPは次の表(Table.15)に示すような内容となる。
+
+> _Table.15_ 一定間隔センシングでのTTPP（stay集約前)
+>
+> ![Table.15](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-015.png)
+
+ここでは属性Place.typeが追加されている。Place.typeはfromとtoの場所が同じと見なされる時stay、異なる場所と見なされる時moveとなる。こうすることである場所に滞在しているTTPPと場所間を移動しているTTPPとが区別できるようになる。さらに連続したstayは都度集約処理をしてTTPPを作るようにすると(Table.16)滞在時間の算出がより容易になる。
+
+> _Table.16_ 一定間隔センシングでのTTPP（stay集約後)
+>
+> ![Table.16](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-016.png)
