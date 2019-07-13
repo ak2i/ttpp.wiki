@@ -8,9 +8,15 @@ TTPPとは人流や物流など時系列によって場所やそのステータ�
 
 # TTP (Track, TimeWindow, Place)
 
-
+> ![Fig.1](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-001.png)
+>
+> _Fig.1_ TTPに含まれる属性
 
 あるモノがある場所にある時点であったという事実は１つのエントリーとして表現される。これをTTP（Track, TimeWindow, Place）と呼ぶ。TTPはトラッキングを行うための個体の識別子やその種別を含むTrack、時間軸での範囲や点、一定周期のタイミングを示すTimeWindow、場所の位置や名称、識別子を示すPlaceとともに、その他の付随情報を含むValueによって構成される。(Fig.1)このTTPのTrack、TimeWindow、Place、Valueは属性値の大分類であり、さらにこの中に色々な詳細属性値を含むことができる。例えばTrackの中には対象のIDや対象のType、TimeWindowにはdatetime（時刻値 unix epoc time in milliseconds）や時間帯分類ラベル、曜日、Placeにはそのaddress（住所）、geo location（緯度経度値）、path(区間)が、ValueにはセンサーのRSSI値などが入る。(Fig.2)
+
+> ![Fig.1](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-002.png)
+>
+> _Fig.2_ TTPに含まれる詳細属性例
 
 センサーなどからの情報によりTTPエントリーは情報発生に伴って逐次時間順に蓄積されてエントリーのセットが作られる。これをTTP collectionと呼ぶ。
 
