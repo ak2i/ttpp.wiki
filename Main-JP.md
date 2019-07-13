@@ -36,15 +36,16 @@ TTP collectionには同じTrack IDのエントリーが複数含まれている�
 
 今、place Aからplace Eまでの5つのエリアにそれぞれ人を識別子付きで検知する何らかのセンサーが設置されており、それぞれが図のようにつながって移動が可能とする。(Fig.4)
 
-> ![Fig.4](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-004.png)
+> ![Fig.5](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-005.png)
 >
-> _Fig.4_ ID #01が検知された例
+> _Fig.5_ ID #01が検知された例
 
 ID #01として認識される人物がplace A、place B、place Eでそれぞれ図(Fig.5)に示す時刻に検知された時、それぞれのTTPエントリーは表(Table.6)のようになる。
 
-> ![Table.6](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-006.png)
->
 > _Table.6_ TTPエントリー例
+>
+> ![Table.6](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-006.png)
+
 
 これらのこのID #01の移動はベクトル化できる。(Fig.7)
 
@@ -54,9 +55,9 @@ ID #01として認識される人物がplace A、place B、place Eでそれぞ�
 
 そしてこれらTTPエントリーから２つのTTPPエントリーが作られる。(Table.8)この時、移動の所用時間を秒で算出してValue配下に付加する。
 
-> ![Table.8](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-008.png)
+> _Table.8_ TTPPエントリー例
 >
-> _Fig.8_ TTPPエントリー例
+> ![Table.8](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-008.png)
 
 さらにID #02やID #03の人物が検知され(Fig.9)、
 
@@ -66,9 +67,9 @@ ID #01として認識される人物がplace A、place B、place Eでそれぞ�
 
 それぞれTTPPエントリーが作られるとする。(Table.10)
 
-> ![Table.10](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-010.png)
->
 > _Table.10_ 三人の人物の検知データのTTPP
+>
+> ![Table.10](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-010.png)
 
 これらTTPPエントリーはDBなどに格納され、属性値をインデックスとした絞り込みなどの処理が行えると様々な情報を算出することが可能となる。例えばplace Bを通過した人数はPlace.from.nameとPlace.to.nameをORで絞ってTrack.IDのユニーク数を算出することで得られ、2であることが分かる。（Fig.11)
 
