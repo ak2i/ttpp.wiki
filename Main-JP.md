@@ -14,21 +14,61 @@ TTPPとは人流や物流など時系列によって場所やそのステータ�
 
 あるモノがある場所にある時点であったという事実は１つのエントリーとして表現される。これをTTP（Track, TimeWindow, Place）と呼ぶ。TTPはトラッキングを行うための個体の識別子やその種別を含むTrack、時間軸での範囲や点、一定周期のタイミングを示すTimeWindow、場所の位置や名称、識別子を示すPlaceとともに、その他の付随情報を含むValueによって構成される。(Fig.1)このTTPのTrack、TimeWindow、Place、Valueは属性値の大分類であり、さらにこの中に色々な詳細属性値を含むことができる。例えばTrackの中には対象のIDや対象のType、TimeWindowにはdatetime（時刻値 unix epoc time in milliseconds）や時間帯分類ラベル、曜日、Placeにはそのaddress（住所）、geo location（緯度経度値）、path(区間)が、ValueにはセンサーのRSSI値などが入る。(Fig.2)
 
-> ![Fig.1](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-002.png)
+> ![Fig.2](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-002.png)
 >
 > _Fig.2_ TTPに含まれる詳細属性例
 
 センサーなどからの情報によりTTPエントリーは情報発生に伴って逐次時間順に蓄積されてエントリーのセットが作られる。これをTTP collectionと呼ぶ。
 
+# TTPP TTP Pair
+
+> ![Fig.3](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-003.png)
+>
+> _Fig.3_ TTPPに含まれる詳細属性例
+
 TTP collectionには同じTrack IDのエントリーが複数含まれている。この同じTrack IDのエントリーを順番に並べ、前後をペアにすることでベクトル化し、TTPP(TTP Pair)を作ることができる。TTPPにおいてはTimeWindow、Place属性カテゴリの中にfrom、to中分類を入れ、個々のエントリーの内容を入れることで表現される。またベクトル化することで場所や時間の距離、速度を算出しValue配下に追加することができる。(Fig.3)TTPPエントリーを時間順に蓄積したセットをTTPP collectionと呼ぶ。
+
+# TTPPの具体例
+
+> ![Fig.4](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-004.png)
+>
+> _Fig.4_ センサーが設置されているフィールド
 
 今、place Aからplace Eまでの5つのエリアにそれぞれ人を識別子付きで検知する何らかのセンサーが設置されており、それぞれが図のようにつながって移動が可能とする。(Fig.4)
 
+> ![Fig.4](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-004.png)
+>
+> _Fig.4_ ID #01が検知された例
+
 ID #01として認識される人物がplace A、place B、place Eでそれぞれ図(Fig.5)に示す時刻に検知された時、それぞれのTTPエントリーは表(Table.6)のようになる。
 
-これらのこのID #01の移動はベクトル化できる。(Fig.7)そしてこれらTTPエントリーから２つのTTPPエントリーが作られる。(Table.8)この時、移動の所用時間を秒で算出してValue配下に付加する。
+> ![Table.6](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-006.png)
+>
+> _Table.6_ TTPエントリー例
 
-さらにID #02やID #03の人物が検知され(Fig.9)、それぞれTTPPエントリーが作られるとする。(Table.10)
+これらのこのID #01の移動はベクトル化できる。(Fig.7)
+
+> ![Fig.7](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-007.png)
+>
+> _Fig.7_ 移動のベクトル化
+
+そしてこれらTTPエントリーから２つのTTPPエントリーが作られる。(Table.8)この時、移動の所用時間を秒で算出してValue配下に付加する。
+
+> ![Table.8](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-008.png)
+>
+> _Fig.8_ TTPPエントリー例
+
+さらにID #02やID #03の人物が検知され(Fig.9)、
+
+> ![Fig.9](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-009.png)
+>
+> _Fig.9_ 複数の人物の検知例
+
+それぞれTTPPエントリーが作られるとする。(Table.10)
+
+> ![Table.10](https://github.com/ak2i/ttpp/blob/master/docs/images/fig-010.png)
+>
+> _Table.10_ 三人の人物の検知データのTTPP
 
 これらTTPPエントリーはDBなどに格納され、属性値をインデックスとした絞り込みなどの処理が行えると様々な情報を算出することが可能となる。例えばplace Bを通過した人数はPlace.from.nameとPlace.to.nameをORで絞ってTrack.IDのユニーク数を算出することで得られ、2であることが分かる。（Fig.11)
 
